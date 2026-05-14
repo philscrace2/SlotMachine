@@ -1,41 +1,38 @@
+using SlotMachine.Host.Web.VmRest;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Host.UseWindowsService();
+
+builder.Services.Configure<VmRestOptions>(
+    builder.Configuration.GetSection("VmRest"));
+
+builder.Services.AddSingleton<VmRestStatus>();
+builder.Services.AddHostedService<VmRestSupervisor>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+app.MapGet("/", (VmRestStatus status) =>
 {
-    app.MapOpenApi();
-}
+    return Results.Content($"""
+    <html>
+      <head>
+        <title>SlotMachine Lab Host</title>
+      </head>
+      <body>
+        <h1>SlotMachine Lab Host</h1>
 
-app.UseHttpsRedirection();
+        <h2>vmrest</h2>
+        <p><strong>Running:</strong> {status.IsRunning}</p>
+        <p><strong>Process Id:</strong> {status.ProcessId}</p>
+        <p><strong>Started At:</strong> {status.StartedAt}</p>
+        <p><strong>Last Restart At:</strong> {status.LastRestartAt}</p>
+        <p><strong>Last Error:</strong> {status.LastError}</p>
+      </body>
+    </html>
+    """, "text/html");
+});
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.MapGet("/api/status", (VmRestStatus status) => status);
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
