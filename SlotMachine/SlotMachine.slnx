@@ -1,0 +1,15 @@
+<Solution>
+  <Project Path="SlotMachine.Console/SlotMachine.Console.csproj" />
+  <Project Path="src/SlotMachine.Adapters.AgentHttp/SlotMachine.Adapters.AgentHttp.csproj" />
+  <Project Path="src/SlotMachine.Adapters.FileSystem/SlotMachine.Adapters.FileSystem.csproj" />
+  <Project Path="src/SlotMachine.Adapters.ProcessExecution/SlotMachine.Adapters.ProcessExecution.csproj" />
+  <Project Path="src/SlotMachine.Adapters.Vmware/SlotMachine.Adapters.Vmware.csproj" />
+  <Project Path="src/SlotMachine.Application/SlotMachine.Application.csproj" />
+  <Project Path="src/SlotMachine.Contracts/SlotMachine.Contracts.csproj" />
+  <Project Path="src/SlotMachine.Domain/SlotMachine.Domain.csproj" />
+  <Project Path="src/SlotMachine.Host.Web/SlotMachine.Host.Web.csproj" />
+  <Project Path="src/SlotMachine.Ports/SlotMachine.Ports.csproj" />
+  <Project Path="tests/SlotMachine.Adapters.Tests/SlotMachine.Adapters.Tests.csproj" />
+  <Project Path="tests/SlotMachine.Application.Tests/SlotMachine.Application.Tests.csproj" />
+  <Project Path="tests/SlotMachine.Domain.Tests/SlotMachine.Domain.Tests.csproj" />
+</Solution>

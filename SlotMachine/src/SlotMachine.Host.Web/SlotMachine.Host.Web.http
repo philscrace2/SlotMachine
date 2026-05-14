@@ -1,0 +1,6 @@
+@SlotMachine.Host.Web_HostAddress = http://localhost:5260
+
+GET {{SlotMachine.Host.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
